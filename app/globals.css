@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/*
+  Dry Run tokens.
+  The rehearsal room: cool floor, indigo ink, cobalt cues,
+  and spike-tape yellow reserved for seats that are still reading.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --floor: #eceef2;
+  --paper: #ffffff;
+  --ink: #161a33;
+  --ink-2: #3a4060;
+  --muted: #5a6079;
+  --rule: #d5d8e0;
+  --house: #151935;
+  --house-2: #20264a;
+  --house-ink: #e9ebf5;
+  --house-muted: #9aa0c3;
+  --seat-off: #333a63;
+  --seat-on: #ffc83d;
+  --cue: #2f4bff;
+  --cue-hover: #1f37d6;
+  --good: #1d7f47;
+  --bad: #c8304a;
+  --warn: #9a6400;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-floor: var(--floor);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-house: var(--house);
+  --color-house-2: var(--house-2);
+  --color-house-ink: var(--house-ink);
+  --color-house-muted: var(--house-muted);
+  --color-seat-off: var(--seat-off);
+  --color-seat-on: var(--seat-on);
+  --color-cue: var(--cue);
+  --color-cue-hover: var(--cue-hover);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-instrument);
+
+  /* channel themes: set by themeVars() on a channel's wrapper */
+  --color-ch-bg: var(--ch-bg, var(--floor));
+  --color-ch-surface: var(--ch-surface, var(--paper));
+  --color-ch-surface-2: var(--ch-surface-2, var(--floor));
+  --color-ch-ink: var(--ch-ink, var(--ink));
+  --color-ch-muted: var(--ch-muted, var(--muted));
+  --color-ch-border: var(--ch-border, var(--rule));
+  --color-ch-accent: var(--ch-accent, var(--cue));
+  --color-ch-accent-ink: var(--ch-accent-ink, #fff);
+  --color-ch-accent-2: var(--ch-accent-2, var(--cue));
+  --color-ai: #6d3fd6;
+  --color-ai-bg: #efe9fc;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.ch-gradient {
+  background: var(--ch-gradient, var(--ch-accent, var(--cue)));
+}
+
+.fade-in {
+  animation: fade-in 260ms ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--floor);
+  color: var(--ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-feature-settings: "ss01";
+}
+
+.font-display {
+  font-family: var(--font-bricolage), var(--font-instrument), system-ui, sans-serif;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: -0.02em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
