@@ -30,7 +30,9 @@ export type Session = {
 
 type Db = { sessions: Record<string, Session> };
 
-const DIR = path.join(process.cwd(), "data");
+// Vercel's app folder is read-only; /tmp is the only writable place there.
+// /tmp is per instance and wiped on restart, so data on Vercel is short-lived (demo only).
+const DIR = process.env.VERCEL ? "/tmp/dryrun-data" : path.join(process.cwd(), "data");
 const FILE = path.join(DIR, "store.json");
 
 let queue: Promise<unknown> = Promise.resolve();

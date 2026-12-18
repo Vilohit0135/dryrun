@@ -73,4 +73,4 @@ Each result recalibrates that user's model.
 
 ## Storage
 
-`data/` is git-ignored and holds one JSON file. That's fine for a demo. Before real users, replace `lib/store.ts` with a database, and encrypt tokens at rest.
+`data/` is git-ignored and holds one JSON file. On Vercel the file goes to `/tmp` instead, because the app folder is read-only there. `/tmp` belongs to one server instance and is wiped whenever Vercel restarts it, so connections and posts on a Vercel deployment can disappear at any time. That's fine for a demo. Before real users, replace `lib/store.ts` with a database, and encrypt tokens at rest.
